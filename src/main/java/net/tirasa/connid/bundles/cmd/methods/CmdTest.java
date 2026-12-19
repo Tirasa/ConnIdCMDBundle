@@ -15,7 +15,7 @@
  */
 package net.tirasa.connid.bundles.cmd.methods;
 
-import java.util.Collections;
+import java.util.Set;
 import net.tirasa.connid.bundles.cmd.CmdConfiguration;
 import org.identityconnectors.common.logging.Log;
 import org.identityconnectors.framework.common.objects.Attribute;
@@ -32,6 +32,6 @@ public class CmdTest extends CmdExec {
         LOG.info("Executing test on {0}", cmdConfiguration.getTestCmdPath());
 
         waitFor(exec(cmdConfiguration.getTestCmdPath(),
-                createEnv(Collections.<Attribute>emptySet(), cmdConfiguration)));
+                createEnv(Set.<Attribute>of(), cmdConfiguration)));
     }
 }

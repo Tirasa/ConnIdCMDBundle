@@ -18,8 +18,8 @@ package net.tirasa.connid.bundles.cmd.methods;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import net.tirasa.connid.bundles.cmd.CmdConnection;
 import net.tirasa.connid.bundles.cmd.CmdConfiguration;
+import net.tirasa.connid.bundles.cmd.CmdConnection;
 import org.identityconnectors.common.Pair;
 import org.identityconnectors.common.StringUtil;
 import org.identityconnectors.common.logging.Log;
@@ -37,7 +37,7 @@ public abstract class CmdExec {
     private static final Log LOG = Log.getLog(CmdExec.class);
 
     protected final ObjectClass oc;
-    
+
     protected final CmdConfiguration cmdConfiguration;
 
     public CmdExec(final ObjectClass oc, final CmdConfiguration cmdConfiguration) {
@@ -86,11 +86,11 @@ public abstract class CmdExec {
                 }
             }
         }
-        
+
         if (cmdConfiguration.isServerInfoEnv()) {
             env.addAll(getConfigurationEnvs(cmdConfiguration));
         }
-        
+
         if (uid != null && AttributeUtil.find(Uid.NAME, attrs) == null) {
             LOG.ok("Environment variable {0}: {1}", Uid.NAME, uid.getUidValue());
             env.add(new Pair<>(Uid.NAME, uid.getUidValue()));

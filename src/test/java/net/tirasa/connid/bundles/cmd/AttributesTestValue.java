@@ -24,15 +24,15 @@ public class AttributesTestValue extends AbstractTest {
 
     private static final String PASSWORD = "password";
 
-    private final GuardedString GUARDED_PASSWORD = new GuardedString(getPassword().toCharArray());
+    private final GuardedString guardedPassword = new GuardedString(getPassword().toCharArray());
 
-    private final GuardedString NEW_GUARDED_PASSWORD = new GuardedString(getNewPassword().toCharArray());
+    private final GuardedString newGuardedPassword = new GuardedString(getNewPassword().toCharArray());
 
-    private final GuardedString WRONG_GUARDED_PASSWORD = new GuardedString("wrongpassword".toCharArray());
+    private final GuardedString wrongGuardedPassword = new GuardedString("wrongpassword".toCharArray());
 
     private static final String NEW_PASSWORD = "newpassword";
 
-    private final ObjectClass WRONG_OBJECTCLASS = new ObjectClass("WRONG_OBJECTCLASS");
+    private final ObjectClass wrongObjectClass = new ObjectClass("wrongObjectClass");
 
     private static final String WRONG_GROUPNAME = "wronggroup";
 
@@ -49,15 +49,15 @@ public class AttributesTestValue extends AbstractTest {
     }
 
     public GuardedString getGuardedPassword() {
-        return GUARDED_PASSWORD;
+        return guardedPassword;
     }
 
     public GuardedString getNewGuardedPassword() {
-        return NEW_GUARDED_PASSWORD;
+        return newGuardedPassword;
     }
 
     public GuardedString getWrongGuardedPassword() {
-        return WRONG_GUARDED_PASSWORD;
+        return wrongGuardedPassword;
     }
 
     public String getPassword() {
@@ -69,7 +69,7 @@ public class AttributesTestValue extends AbstractTest {
     }
 
     public ObjectClass getWrongObjectClass() {
-        return WRONG_OBJECTCLASS;
+        return wrongObjectClass;
     }
 
     public String getGroupName() {

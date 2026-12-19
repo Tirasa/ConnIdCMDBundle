@@ -20,17 +20,17 @@ import java.util.List;
 import org.identityconnectors.common.Pair;
 import org.identityconnectors.common.logging.Log;
 
-public class CmdConnection {
+public final class CmdConnection {
 
     private static final Log LOG = Log.getLog(CmdConnection.class);
 
-    private static CmdConnection cmdConnection = null;
+    private static CmdConnection CMD_CONNECTION = null;
 
     public static CmdConnection openConnection() {
-        if (cmdConnection == null) {
-            cmdConnection = new CmdConnection();
+        if (CMD_CONNECTION == null) {
+            CMD_CONNECTION = new CmdConnection();
         }
-        return cmdConnection;
+        return CMD_CONNECTION;
     }
 
     private CmdConnection() {
@@ -42,7 +42,7 @@ public class CmdConnection {
         ProcessBuilder builder = new ProcessBuilder(path.split(" "));
         if (env != null) {
             for (Pair<String, String> entry : env) {
-                builder.environment().put(entry.first, entry.second);
+                builder.environment().put(entry.getKey(), entry.getValue());
             }
         }
 

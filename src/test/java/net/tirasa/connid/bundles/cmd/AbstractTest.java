@@ -18,6 +18,7 @@ package net.tirasa.connid.bundles.cmd;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Files;
 import java.util.Set;
 import org.identityconnectors.common.CollectionUtil;
 import org.identityconnectors.common.security.GuardedString;
@@ -32,7 +33,7 @@ public class AbstractTest {
 
     @BeforeAll
     public static void initScript() throws IOException {
-        SCRIPT = File.createTempFile("test", ".sh");
+        SCRIPT = Files.createTempFile("test", ".sh").toFile();
         SCRIPT.setExecutable(true);
 
         try (PrintWriter writer = new PrintWriter(SCRIPT)) {

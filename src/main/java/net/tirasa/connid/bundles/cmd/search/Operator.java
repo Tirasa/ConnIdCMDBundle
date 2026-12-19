@@ -23,7 +23,7 @@ public enum Operator {
     OR("||"),
     AND("&&"),
     C("*");
-    final private String op;
+    private final String op;
 
     Operator(String op) {
         this.op = op;
